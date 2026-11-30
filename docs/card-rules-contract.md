@@ -189,7 +189,7 @@ The scheme key for Diners Club is `dinersclub` everywhere (HPP renamed its legac
 2026-11-13; the iOS SDK still reads an old `diners` key as `dinersclub` until that is deployed
 everywhere). The bundled copy is produced by `scripts/update-card-rules.sh` (`--check` reports drift)
 and is never edited by hand. It is stored in the compact form the HPP route serves, so its SHA-256 equals the
-live ETag. HPP-side maintenance rules live in the checkout repo: `docs/card-rules-maintenance.md`.
+live ETag. HPP-side maintenance rules live in the checkout repo: `docs/guides/card-rules-maintenance.md`.
 HPP front end: ships the rules statically in its bundle and does not fetch them. This is equivalent
 to the native flow because the bundle and `GET /api/card/rules` are built from the same repo JSON;
 changing a rule means redeploying HPP.
