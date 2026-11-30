@@ -50,7 +50,7 @@ State today:
 - [ ] Re-run `scripts/update-card-rules.sh --check https://checkout.sunbay-dev.com/api/card/rules` after
       the HPP `dinersclub` rename is deployed to every environment, and then **remove the temporary
       `diners` → `dinersclub` alias** in `CardRuleSet`.
-- [x] HPP-side maintenance and sync guide: checkout repo `docs/card-rules-maintenance.md`.
+- [x] HPP-side maintenance and sync guide: checkout repo `docs/guides/card-rules-maintenance.md`.
 - [x] No CI in this repo: run `scripts/update-card-rules.sh --check <hosted url>` by hand before a release.
 - [ ] Ask HPP to add `autoAdvanceLength` for the brands that omit it, and `maestro` / `mir` if wanted
       (the draft bundle had them; the HPP document does not).
