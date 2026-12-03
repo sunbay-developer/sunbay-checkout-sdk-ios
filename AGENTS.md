@@ -1,11 +1,11 @@
 # AGENTS.md — Sunbay Checkout iOS SDK
 
 Development conventions for all AI agents and engineers working in this repository.
-Part of the `checkout/` workspace. Project map for navigation only: `../../AGENTS.md`. This repo stays self-contained.
+Part of the Checkout capability in the Sunbay workspace. Project map for navigation only: `meta/wiki/capabilities/checkout.md` (from the workspace root). This repo stays self-contained.
 **Read this file and `docs/product-spec.md` in full before touching payment code.**
 
 This repository is a **standalone git repo** (independent from the `checkout` web repo and the
-`sdk/native/android` repo). It must be fully self-contained: all context needed to build
+`checkout-sdk-android` repo). It must be fully self-contained: all context needed to build
 the SDK lives in `docs/`. Do not assume access to the `checkout` repo at runtime.
 
 ---
@@ -79,7 +79,7 @@ guide). They are part of the product and must never drift from the code.
 3. Update `README.md` if its Quick start, Theming or Distribution sections are affected.
 4. Update the in-repo consumers of the changed API: `Example/SunbayCheckoutDemo` (and `Sources/SunbayCheckoutTestSupport` if it uses the symbol).
    The Example must still build against the new API.
-5. Check the showcase app (`../../../showcase/sdk-for-ios`, see section 4). If it uses the changed API, update it in its own repo on its own branch and
+5. Check the showcase app (`../../web/checkout/showcase/sdk-for-ios`, see section 4). If it uses the changed API, update it in its own repo on its own branch and
    commit, in the same working session, and say so in the report. If it is unaffected, say that explicitly.
 6. A breaking change bumps MAJOR (section 2, rule 3; `docs/releasing.md`). Say so in the docs change.
 7. Update the tests of the changed logic (section 4).
@@ -136,7 +136,7 @@ The tree also now includes:
   **real-device probe** (capability → wallet sheet → token, no real backend). Real/sandbox
   end-to-end is a release gate after the backend is ready.
 - Do not add tests beyond what is asked; when changing tested logic, update its tests.
-- `../../../showcase/sdk-for-ios` is a standalone showcase project and is **not** part of the SDK test run. Do not run its tests when
+- `../../web/checkout/showcase/sdk-for-ios` is a standalone showcase project and is **not** part of the SDK test run. Do not run its tests when
   testing the SDK. Run them only when `ios-checkout-sdk-showcase` itself changed, or when an SDK change affects what it consumes.
 
 ## 5. Git conventions

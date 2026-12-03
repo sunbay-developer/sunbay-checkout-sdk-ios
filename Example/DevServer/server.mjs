@@ -8,7 +8,7 @@
 
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
-import { createSession, HAS_CREDENTIALS, DEV_WARNING } from './session.mjs';
+import { createSession, HAS_CREDENTIALS, DEV_WARNING, RequestError } from './session.mjs';
 import { log } from './log.mjs';
 
 // Defaults to all interfaces so a real device on the same LAN can reach it. This exposes an
@@ -44,7 +44,7 @@ function summarizeInput(input) {
         items: Array.isArray(input.items) ? input.items.length : undefined,
         collectBillingAddress: input.collectBillingAddress,
         collectShippingAddress: input.collectShippingAddress,
-        supportStoreCard: input.supportStoreCard,
+        allowSaveCard: input.allowSaveCard,
     };
 }
 
@@ -90,6 +90,11 @@ const server = createServer(async (req, res) => {
             try {
                 sendJson(res, 200, await createSession(input));
             } catch (err) {
+                if (err instanceof RequestError) {
+                    log('create-session rejected', { error: err.message });
+                    sendJson(res, err.status, { error: err.message });
+                    return;
+                }
                 log('create-session FAILED', { code: err.code ?? null, error: err.message });
                 sendJson(res, 502, { error: err.message, code: err.code });
             }

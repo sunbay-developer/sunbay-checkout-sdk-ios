@@ -43,9 +43,19 @@ function toMinorUnits(major) {
     return Math.round(Number(major) * 100);
 }
 
+/** A caller mistake; the server maps it to its `status` (HTTP 400) instead of a 502. */
+export class RequestError extends Error {
+    constructor(message, status = 400) {
+        super(message);
+        this.name = 'RequestError';
+        this.status = status;
+    }
+}
+
 /**
  * Pure payload builder.
- * @param {object} input  { amount?, taxAmount?, customerId?, items?, description?, returnUrl?, currency?, collectBillingAddress?, collectShippingAddress? }
+ * @param {object} input  { amount?, taxAmount?, customerId?, items? [{name, quantity, unitPrice (minor units)}], description?, returnUrl?, currency?, collectBillingAddress?, collectShippingAddress?, allowSaveCard? }
+ * @throws {RequestError} when `allowSaveCard` is true and no customerId is available (the backend requires one, code C17)
  * @param {object} config { appId, merchantId, currency, customerId }
  * @param {number} now    epoch millis, used for request/order ids
  */
@@ -56,23 +66,29 @@ export function buildCreateSessionPayload(input, config, now) {
             : [
                   {
                       name: 'SDK iOS Item',
-                      amount: toMinorUnits(input.amount ?? DEFAULT_AMOUNT),
-                      num: 1,
+                      unitPrice: toMinorUnits(input.amount ?? DEFAULT_AMOUNT),
+                      quantity: 1,
                   },
               ];
-    const orderAmount = items.reduce((sum, i) => sum + Number(i.amount) * Number(i.num), 0);
+    const orderAmount = items.reduce((sum, i) => sum + Number(i.unitPrice) * Number(i.quantity), 0);
     // Tax is whatever the caller sends (major units, default 0); nothing is added automatically.
     const taxAmount = toMinorUnits(input.taxAmount ?? 0);
     const id = `IOS${now}`;
+    const customerId = (typeof input.customerId === 'string' && input.customerId.trim()) || config.customerId;
+    const allowSaveCard = input.allowSaveCard ?? true;
+    if (allowSaveCard && !customerId) {
+        throw new RequestError(
+            'allowSaveCard requires a customerId: send customerId in the request or set CUSTOMER_ID, or send allowSaveCard: false.'
+        );
+    }
 
     return {
         appId: config.appId,
-        // transactionRequestId is intentionally NOT sent: omitting it creates a multi-attempt session
-        // (the buyer can retry after a failed payment); sending it makes the session payable only once.
+        // v2 sessions are always multi-attempt (the buyer can retry after a failed payment).
         referenceOrderId: id,
         merchantId: config.merchantId,
         // The caller's user identifier (saved cards are scoped to it); falls back to the configured one.
-        customerId: (typeof input.customerId === 'string' && input.customerId.trim()) || config.customerId,
+        customerId,
         amount: {
             orderAmount,
             taxAmount,
@@ -84,7 +100,7 @@ export function buildCreateSessionPayload(input, config, now) {
         collectShippingAddress: input.collectShippingAddress ?? false,
         merchantReturnUrl: input.returnUrl ?? '',
         notifyUrl: input.returnUrl ?? '',
-        supportStoreCard: input.supportStoreCard ?? true,
+        allowSaveCard,
         sessionType: 'sdk',
     };
 }
