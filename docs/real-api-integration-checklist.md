@@ -318,7 +318,7 @@ Apple Pay submits now carry `digitalWalletInfo.applePay.merchantIdentifier` (the
 
 ## Multi-attempt sessions (2026-11-13)
 
-A session can now hold several attempts: `create-session` WITHOUT `transactionRequestId` makes a multi-attempt session; with it the
+A session can now hold several attempts: `create-session` (v2) always creates a multi-attempt session (`transactionRequestId` was removed from the request); before v2, sending it made the
 session is payable only once. The session has its own `status` (`ACTIVE` / `COMPLETED` / `INACTIVE` / `EXPIRED`); `txnStatus` stays and
 describes the latest transaction. Ended sessions: `load` returns only `sessionId` + `status`; `result` returns only `sessionId` + `status`
 for `EXPIRED`; `submit` rejects with `C30` (expired), `C10` (completed) or `C11` (closed).

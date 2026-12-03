@@ -32,7 +32,7 @@ export function summarizeCreateSessionPayload(payload) {
         merchantId: payload.merchantId,
         sessionType: payload.sessionType,
         customerId: payload.customerId,
-        supportStoreCard: payload.supportStoreCard,
+        allowSaveCard: payload.allowSaveCard,
         amount: payload.amount,
         collectBillingAddress: payload.collectBillingAddress,
         collectShippingAddress: payload.collectShippingAddress,

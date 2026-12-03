@@ -454,7 +454,7 @@ import SunbayCheckoutTestSupport
             sessionError = nil
             session = nil
             let request = sessionRequest
-            log.add("Create session: env=\(settings.environment.label) amount=\(settings.amount) tax=\(settings.tax) billing=\(request.collectBillingAddress) shipping=\(request.collectShippingAddress) savedCards=\(request.supportStoreCard) user=\(request.customerId ?? "-")")
+            log.add("Create session: env=\(settings.environment.label) amount=\(settings.amount) tax=\(settings.tax) billing=\(request.collectBillingAddress) shipping=\(request.collectShippingAddress) savedCards=\(request.allowSaveCard) user=\(request.customerId ?? "-")")
             Task { @MainActor in
                 defer { isCreatingSession = false }
                 do {
@@ -580,7 +580,7 @@ import SunbayCheckoutTestSupport
                 taxMajorUnits: DemoSettings.majorUnits(settings.tax),
                 collectBillingAddress: settings.orderRequiresBillingAddress,
                 collectShippingAddress: settings.orderRequiresShippingAddress,
-                supportStoreCard: settings.orderSupportsSavedCards,
+                allowSaveCard: settings.orderSupportsSavedCards,
                 customerId: settings.orderSupportsSavedCards
                     ? settings.customerId.trimmingCharacters(in: .whitespaces) : nil,
                 hostBillingAddress: settings.passHostBillingAddress ? Self.testBillingAddress : nil,
@@ -801,7 +801,7 @@ import SunbayCheckoutTestSupport
         let collectBillingAddress: Bool
         let collectShippingAddress: Bool
         /// Whether the session allows saved cards (the session's card-on-file flag).
-        let supportStoreCard: Bool
+        let allowSaveCard: Bool
         /// The user identifier saved cards are scoped to (nil: the dev server's configured one).
         let customerId: String?
         /// Host-provided billing address for `PaymentSheet(billingAddress:)` (nil: let the form collect it).
@@ -817,7 +817,7 @@ import SunbayCheckoutTestSupport
                 taxMajorUnits: taxMajorUnits,
                 collectBillingAddress: collectBillingAddress,
                 collectShippingAddress: collectShippingAddress,
-                supportStoreCard: supportStoreCard,
+                allowSaveCard: allowSaveCard,
                 customerId: customerId
             )
         }

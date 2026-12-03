@@ -570,7 +570,7 @@ idle → loadingSession → ready → authorizing → submitting → 终态
                                      requiresAction(R → ActionHandler)
 ```
 
-- **服务端确认终态**:`succeeded(S)` 不可逆。`failed(F)` 只是**这一次尝试**的结论,不是 session 的终态:多次支付的 session(下单时不传 `transactionRequestId`)失败后仍是 `ACTIVE`,用户可换方式或重试,SDK 保持表单可重试。session 自身状态见 §7.1 / §7.4 的 `status`。
+- **服务端确认终态**:`succeeded(S)` 不可逆。`failed(F)` 只是**这一次尝试**的结论,不是 session 的终态:多次支付的 session(v2 下单的 session 一律支持多次尝试)失败后仍是 `ACTIVE`,用户可换方式或重试,SDK 保持表单可重试。session 自身状态见 §7.1 / §7.4 的 `status`。
 - **非终态**:`pending(I)` / `requiresAction(R)`——需 `retrievePayment` 继续查。
 - **UI 终态但非交易终态**:`canceled`(只关 UI)、`unknown`(网络中断)——都不能据此判断未扣款,必须查询。
 
