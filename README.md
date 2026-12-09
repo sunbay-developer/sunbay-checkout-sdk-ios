@@ -4,9 +4,8 @@ Native payment SDK for embedding **Sunbay Checkout** into iOS apps. It renders n
 a card form, an Apple Pay button, and a saved-card (COF) list — collects card data in native
 controls, encrypts it locally with an RSA public key, and submits it directly to the Sunbay backend.
 
-> **Status:** UI layer implemented (first-release L1 + L2 Elements + COF). The Swift package, example app, and
-> host/simulator test suites are in place; real/sandbox backend end-to-end is the remaining release gate.
-> See `docs/product-spec.md`.
+> **Status:** Released as 1.0.0, with `PaymentSheet`, `CheckoutElements` and saved cards (COF).
+> See `docs/product-spec.md` for the design.
 
 ## Approach
 
