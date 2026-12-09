@@ -86,7 +86,7 @@ The SDK entry point. Create one instance and pass it to `PaymentSheet` or `Check
 
 ```swift
 public struct CheckoutConfiguration: Sendable, Equatable {
-    public enum Environment: Sendable, Equatable { case dev, test, production }
+    public enum Environment: Sendable, Equatable { case test, production }
 
     public let environment: Environment
     public let applePayMerchantId: String?
@@ -110,7 +110,7 @@ public struct CheckoutConfiguration: Sendable, Equatable {
 
 | Field | Default | Description |
 | --- | --- | --- |
-| `environment` | `.production` | Backend the SDK talks to. Pass `.dev` / `.test` only for non-production work. See [Environments](#environments). |
+| `environment` | `.production` | Backend the SDK talks to. When omitted, the SDK connects to production. A sandbox API key still runs the flow in the sandbox whichever you choose. See [Environments](#environments). |
 | `applePayMerchantId` | `nil` | Your Apple Pay merchant id (`merchant.com...`). It must match the id in your app's Apple Pay entitlement. When `nil`, the id delivered with the session is used. Without any merchant id, the Apple Pay option is hidden. |
 | `appearance` | `nil` (= `Appearance.default`) | UI theme. See [`Appearance`](#appearance). |
 | `locale` | `nil` | BCP-47 code such as `"en"` or `"zh-CN"`. `nil` follows the system language. See [Localization](#localization). |
@@ -468,7 +468,7 @@ public struct CardOnFileOptions: Sendable, Equatable {
 
 Card-on-file (saved cards) is effective only when all of these hold:
 
-1. The session allows it (`supportStoreCard`; absent means allowed).
+1. The session allows it. Create the session with `allowSaveCard: true` (and a `customerId`) on your server. The SDK reads the session's saved-card switch, and an absent value means allowed.
 2. `isEnabled` is `true`.
 3. The host passed a `customerAccessSecret`.
 
@@ -737,7 +737,6 @@ Backend errors can also surface with their own code and `traceId`.
 | --- | --- |
 | `.production` (default) | `https://checkout.sunbay.us` |
 | `.test` | `https://checkout.sunbay-uat.us` |
-| `.dev` | `https://checkout.sunbay-dev.com` |
 
 ---
 

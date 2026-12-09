@@ -64,23 +64,21 @@ come from the session. The app cannot override them.
 
 ### Swift Package Manager
 
-The package is not published to a remote registry or git URL yet. Until it is, add it as a local
-package: in Xcode choose **File ▸ Add Package Dependencies… ▸ Add Local…** and select the SDK folder,
-or reference it by path (Tuist: `.package(path: "<path to the SDK>")`).
+Add the package from GitHub. In Xcode choose **File ▸ Add Package Dependencies…** and enter
+`https://github.com/sunbay-developer/sunbay-checkout-sdk-ios`, or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(path: "<path to the SDK>"),
+    .package(url: "https://github.com/sunbay-developer/sunbay-checkout-sdk-ios", from: "1.0.0"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
-        .product(name: "SunbayCheckout", package: "SunbayCheckout"),
+        .product(name: "SunbayCheckout", package: "sunbay-checkout-sdk-ios"),
     ]),
 ]
 ```
 
-Once the package is published, releases will be git tags (`MAJOR.MINOR.PATCH`) and you will switch to a
-version requirement. A breaking change to the public API bumps MAJOR.
+Releases are Git tags (`MAJOR.MINOR.PATCH`). A breaking change to the public API bumps MAJOR.
 Use the `SunbayCheckout` product only. `SunbayCheckoutTestSupport` is internal scaffolding and must
 not ship in an app.
 
@@ -437,8 +435,7 @@ See `../security-and-pci.md` for the full model.
 
 ## 11. Testing and verification
 
-- `Example/SunbayCheckoutDemo` is the SDK's own demo app. It runs against the real `.dev` backend.
-- Use `environment: .dev` or `.test` for non-production work. The default is `.production`.
+- Use a sandbox API key to create the session. The whole flow then runs in the sandbox. `environment` defaults to `.production`; the other value is `.test`.
 - Apple Pay needs a real device with a configured wallet and your merchant id.
 - `SunbayCheckoutTestSupport` offers scriptable service doubles for the SDK's own tests. It is not a
   public contract and must not ship in an app.

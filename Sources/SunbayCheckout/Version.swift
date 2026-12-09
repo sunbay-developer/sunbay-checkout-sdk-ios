@@ -1,9 +1,7 @@
 /// The semantic version of the SunbayCheckout SDK.
 ///
-/// This constant is the only public symbol exposed during the package skeleton stage; it is
-/// used for smoke tests and runtime version identification.
+/// It matches the Git tag of the release and is used for runtime version identification.
 ///
-/// - Note: The file is named `Version.swift` (rather than the plan's original
-///   `SunbayCheckout.swift`) to avoid a filename conflict with the public entry class
-///   `SunbayCheckout` created in a later task.
-public let sunbayCheckoutVersion = "0.0.1"
+/// - Note: The file is named `Version.swift` to avoid a filename conflict with the public entry
+///   class `SunbayCheckout`.
+public let sunbayCheckoutVersion = "1.0.0"
