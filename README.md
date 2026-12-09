@@ -20,7 +20,7 @@ controls, encrypts it locally with an RSA public key, and submits it directly to
 
 ```swift
 let checkout = SunbayCheckout(
-    configuration: .init()   // defaults to .production; pass environment: .dev / .test to target a non-production backend
+    configuration: .init()   // defaults to .production (the other value is .test)
 )
 
 // L1 — black-box sheet
