@@ -8,12 +8,12 @@ import Foundation
 public struct CheckoutConfiguration: Sendable, Equatable {
     /// Runtime environment.
     ///
-    /// Selects the Sunbay backend the SDK talks to. Defaults to `production`; developers pass
-    /// `dev` / `test` explicitly only when connecting to a non-production backend. The SDK's default
+    /// Selects the Sunbay backend the SDK talks to. Defaults to `production`; pass `test` to connect to
+    /// the test environment. The SDK's default
     /// adapters derive their endpoints from it (see `SunbayEndpoints`); host-injected
     /// `PaymentService` / `CofService` implementations use their own endpoints and ignore it.
     public enum Environment: Sendable, Equatable {
-        /// Development environment.
+        /// Reserved for Sunbay's own environments. Integrators should not use it.
         case dev
         /// Test / UAT environment.
         case test
@@ -62,7 +62,7 @@ public struct CheckoutConfiguration: Sendable, Equatable {
         /// parallel initializer below omits `appearance`, so Core stays host-compilable.
         ///
         /// - Parameters:
-        ///   - environment: Runtime environment; defaults to `.production`. Pass `.dev` / `.test` only to target a non-production backend.
+        ///   - environment: Runtime environment; defaults to `.production`. Pass `.test` to connect to the test environment.
         ///   - applePayMerchantId: Host-configured Apple Pay merchant id; defaults to nil (falls back to the session).
         ///   - appearance: Appearance configuration; defaults to nil.
         ///   - locale: Locale; defaults to nil.
@@ -93,7 +93,7 @@ public struct CheckoutConfiguration: Sendable, Equatable {
         /// the host-compilable Core can still construct a configuration.
         ///
         /// - Parameters:
-        ///   - environment: Runtime environment; defaults to `.production`. Pass `.dev` / `.test` only to target a non-production backend.
+        ///   - environment: Runtime environment; defaults to `.production`. Pass `.test` to connect to the test environment.
         ///   - applePayMerchantId: Host-configured Apple Pay merchant id; defaults to nil (falls back to the session).
         ///   - locale: Locale; defaults to nil.
         ///   - paymentSheetTitle: Custom home-page title; defaults to nil (uses the localized default).

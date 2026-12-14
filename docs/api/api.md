@@ -194,7 +194,7 @@ Looks up the latest payment result for the session without any UI. Use it after 
 
 ## `CheckoutElements`
 
-The embeddable alternative to the sheet. `@MainActor`: create and use it from the main actor. `CheckoutElements` loads the session once and creates
+The in-page alternative to the sheet. `@MainActor`: create and use it from the main actor. `CheckoutElements` loads the session once and creates
 components you place in your own screen. All components of one group share one payment lock, one
 expiry timer and one outcome history. Your app owns any Pay button.
 

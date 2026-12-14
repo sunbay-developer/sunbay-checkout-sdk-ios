@@ -4,4 +4,4 @@
 ///
 /// - Note: The file is named `Version.swift` to avoid a filename conflict with the public entry
 ///   class `SunbayCheckout`.
-public let sunbayCheckoutVersion = "1.0.0"
+public let sunbayCheckoutVersion = "1.0.1"

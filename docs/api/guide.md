@@ -69,7 +69,7 @@ Add the package from GitHub. In Xcode choose **File ▸ Add Package Dependencies
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/sunbay-developer/sunbay-checkout-sdk-ios", from: "1.0.0"),
+    .package(url: "https://github.com/sunbay-developer/sunbay-checkout-sdk-ios", from: "1.0.1"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -120,7 +120,7 @@ case .pending, .unknown:     reconcileLater()    // see section 4
 }
 ```
 
-### Embedded elements
+### Elements
 
 ```swift
 var options = CheckoutElements.Configuration()
@@ -282,7 +282,7 @@ English and Simplified Chinese are bundled.
 
 ## 6. Examples
 
-### Embedded elements with your own Pay button
+### Elements with your own Pay button
 
 ```swift
 final class CheckoutViewController: UIViewController, CardElementDelegate {

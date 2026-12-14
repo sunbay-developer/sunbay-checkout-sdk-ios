@@ -1,9 +1,10 @@
 # Sunbay Checkout iOS SDK
 
-Native payment SDK for embedding **Sunbay Checkout** into iOS apps. It renders native payment UI —
+Native payment SDK for adding **Sunbay Checkout** to iOS apps. It renders native payment UI —
 a card form, an Apple Pay button, and a saved-card (COF) list — collects card data in native
 controls, encrypts it locally with an RSA public key, and submits it directly to the Sunbay backend.
 
+> **Status:** Released as 1.0.1, with `PaymentSheet`, `CheckoutElements` and saved cards (COF).
 > See [`docs/api/guide.md`](docs/api/guide.md) to integrate it.
 
 ## Approach
@@ -11,7 +12,7 @@ controls, encrypts it locally with an RSA public key, and submits it directly to
 - **Pure native** — no embedded WebView for card collection. The card form is native UIKit.
 - Two UI layers, planned once, delivered by version:
   - **L1 `PaymentSheet`** — black-box bottom-sheet page (first release)
-  - **Elements `CheckoutElements`** — embeddable components: `ExpressCheckoutElement` (Apple Pay; replaces the removed `ApplePayButton`), `CardElement` (saved cards + inline new-card form; the merchant owns the Pay button)
+  - **Elements `CheckoutElements`** — components you place in your own screens: `ExpressCheckoutElement` (Apple Pay; replaces the removed `ApplePayButton`), `CardElement` (saved cards + inline new-card form; the merchant owns the Pay button)
 - **COF (saved cards)** is a first-release feature: list saved cards and pay in one tap.
 
 ## Quick start
@@ -32,7 +33,7 @@ let sheet = PaymentSheet(
 sheet.onStateChange = { state in /* ... */ }
 let outcome = await sheet.present(from: self)
 
-// Elements — embed Apple Pay and the card form in your own screen
+// Elements — place Apple Pay and the card form in your own screen
 var options = CheckoutElements.Configuration()
 options.checkoutClientSecret = checkoutClientSecret
 let elements = try await CheckoutElements.create(checkout: checkout, sessionId: sessionId, configuration: options)
