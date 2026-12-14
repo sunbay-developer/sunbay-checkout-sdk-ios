@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+.DS_Store
+xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Local editor settings (per developer, not shared).
+.vscode/
+
+# XCFramework packaging output.
+build/
